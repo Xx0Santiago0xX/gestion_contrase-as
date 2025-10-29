@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Alumno - CUH</title>
+  
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="cuh-body d-flex flex-column min-vh-100">
+
+  <!-- Navbar CUH -->
+  <nav class="navbar navbar-expand-lg cuh-navbar">
+    <div class="container">
+      <a class="navbar-brand cuh-brand" href="index.html">
+        <i class="fas fa-graduation-cap"></i>
+        CUH
+      </a>
+      <div class="navbar-text text-white">
+        <i class="fas fa-user-graduate me-1"></i>
+        <span id="nombreAlumno">Alumno</span>
+      </div>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="fas fa-home me-1"></i>Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <button class="btn cuh-btn cuh-btn-secondary btn-sm" onclick="cerrarSesion()">
+              <i class="fas fa-sign-out-alt me-1"></i>Cerrar Sesión
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenedor principal -->
+  <section class="container my-5">
+    <div class="text-center mb-4">
+      <h3 class="hero-title-cuh">Portal del Alumno</h3>
+      <p class="hero-subtitle-cuh">Bienvenido al sistema académico CUH</p>
+    </div>
+
+    <!-- Información del alumno -->
+    <div class="row mb-4">
+      <div class="col-md-8 mx-auto">
+        <div class="card cuh-card">
+          <div class="card-header cuh-card-header text-center">
+            <i class="fas fa-user-circle fa-2x mb-3"></i>
+            <h5 class="mb-0">Información Personal</h5>
+          </div>
+          <div class="card-body cuh-card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong><i class="fas fa-id-card me-2"></i>Matrícula:</strong> <span id="infoMatricula">-</span></p>
+                <p><strong><i class="fas fa-user me-2"></i>Nombre:</strong> <span id="infoNombre">-</span></p>
+              </div>
+              <div class="col-md-6">
+                <p><strong><i class="fas fa-envelope me-2"></i>Correo:</strong> <span id="infoCorreo">-</span></p>
+                <p><strong><i class="fas fa-clock me-2"></i>Último acceso:</strong> <span id="infoAcceso">-</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Opciones rápidas -->
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <div class="card cuh-card h-100 text-center">
+          <div class="card-body cuh-card-body">
+            <i class="fas fa-key fa-3x text-cuh-azul mb-3"></i>
+            <h5 class="fw-bold">Cambiar Contraseña</h5>
+            <p class="text-muted">Actualiza tu contraseña de acceso</p>
+            <button class="btn cuh-btn cuh-btn-primary" onclick="cambiarContrasena()">
+              <i class="fas fa-edit me-2"></i>Cambiar
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4 mb-3">
+        <div class="card cuh-card h-100 text-center">
+          <div class="card-body cuh-card-body">
+            <i class="fas fa-book fa-3x text-cuh-azul mb-3"></i>
+            <h5 class="fw-bold">Calificaciones</h5>
+            <p class="text-muted">Consulta tu historial académico</p>
+            <button class="btn cuh-btn cuh-btn-primary" onclick="verCalificaciones()">
+              <i class="fas fa-chart-bar me-2"></i>Consultar
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4 mb-3">
+        <div class="card cuh-card h-100 text-center">
+          <div class="card-body cuh-card-body">
+            <i class="fas fa-calendar-alt fa-3x text-cuh-azul mb-3"></i>
+            <h5 class="fw-bold">Horarios</h5>
+            <p class="text-muted">Revisa tu horario de clases</p>
+            <button class="btn cuh-btn cuh-btn-primary" onclick="verHorarios()">
+              <i class="fas fa-clock me-2"></i>Ver Horario
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje de éxito -->
+    <div class="row mt-4">
+      <div class="col-md-8 mx-auto">
+        <div class="alert alert-cuh-success text-center">
+          <h5><i class="fas fa-check-circle me-2"></i>¡Acceso Exitoso!</h5>
+          <p class="mb-0">Has ingresado correctamente al sistema CUH. Ahora puedes acceder a todos los servicios disponibles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer CUH -->
+  <footer class="cuh-footer mt-auto">
+    <div class="container text-center">
+      <p class="mb-0">
+        <i class="fas fa-graduation-cap me-2"></i>
+        © 2025 Centro Universitario Hidalguense - CUH
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="funciones.js"></script>
+  <script>
+    // Cargar información del alumno al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+      cargarInfoAlumno();
+    });
+
+    function cargarInfoAlumno() {
+      // En un sistema real, esto vendría de la sesión PHP
+      // Por ahora usamos datos de ejemplo
+      document.getElementById('nombreAlumno').textContent = 'Juan Pérez';
+      document.getElementById('infoMatricula').textContent = 'A01234567';
+      document.getElementById('infoNombre').textContent = 'Juan Pérez';
+      document.getElementById('infoCorreo').textContent = 'juan.perez@cuh.edu.mx';
+      document.getElementById('infoAcceso').textContent = new Date().toLocaleString('es-MX');
+    }
+
+    function cambiarContrasena() {
+      alert('🔐 Función de cambio de contraseña en desarrollo...');
+    }
+
+    function verCalificaciones() {
+      alert('📊 Función de calificaciones en desarrollo...');
+    }
+
+    function verHorarios() {
+      alert('📅 Función de horarios en desarrollo...');
+    }
+
+    function cerrarSesion() {
+      if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+        // En un sistema real, aquí se destruiría la sesión PHP
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+/* ==================== VARIABLES CUH ==================== */
+:root {
+  /* Colores oficiales CUH - Azul Rey y Blanco */
+  --cuh-azul: #0d3b66;
+  --cuh-azul-oscuro: #0a2a4a;
+  --cuh-azul-claro: #1e5a9c;
+  --cuh-blanco: #ffffff;
+  --cuh-gris: #f8f9fa;
+  --cuh-gris-oscuro: #6c757d;
+  
+  /* Gradientes CUH */
+  --gradiente-cuh: linear-gradient(135deg, #0d3b66 0%, #1e5a9c 100%);
+  --gradiente-cuh-claro: linear-gradient(135deg, #1e5a9c 0%, #2d7bc8 100%);
+  
+  /* Efectos glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  
+  /* Sombras */
+  --shadow-cuh: 0 4px 15px rgba(13, 59, 102, 0.2);
+  --shadow-cuh-hover: 0 8px 25px rgba(13, 59, 102, 0.3);
+}
+
+/* ==================== BASE Y TIPOGRAFÍA ==================== */
+body.cuh-body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0d3b66 0%, #1e5a9c 100%) !important;
+  min-height: 100vh;
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==================== NAVBAR CUH ==================== */
+.navbar.cuh-navbar {
+  background: var(--cuh-azul) !important;
+  border-bottom: 3px solid var(--cuh-blanco) !important;
+  box-shadow: var(--shadow-cuh);
+  padding: 1rem 0;
+}
+
+.navbar-brand.cuh-brand {
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  color: var(--cuh-blanco) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+.navbar.cuh-navbar .nav-link {
+  color: var(--cuh-blanco) !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  margin: 0 0.25rem;
+}
+
+.navbar.cuh-navbar .nav-link:hover,
+.navbar.cuh-navbar .nav-link.active {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+.navbar-toggler {
+  border-color: var(--cuh-blanco) !important;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* ==================== HERO SECTION CUH ==================== */
+.hero-section-cuh {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(13, 59, 102, 0.95) 0%, rgba(30, 90, 156, 0.95) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section-cuh::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+  background-size: cover;
+}
+
+.hero-content-cuh {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--cuh-blanco);
+}
+
+.hero-title-cuh {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle-cuh {
+  font-size: 1.25rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.9;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ==================== BOTONES CUH ==================== */
+.btn.cuh-btn {
+  padding: 0.75rem 2rem !important;
+  border-radius: 0.5rem !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  transition: all 0.3s ease !important;
+  border: 2px solid transparent !important;
+  font-size: 1rem !important;
+}
+
+.btn.cuh-btn-primary {
+  background: var(--cuh-blanco) !important;
+  color: var(--cuh-azul) !important;
+  border-color: var(--cuh-blanco) !important;
+}
+
+.btn.cuh-btn-primary:hover {
+  background: transparent !important;
+  color: var(--cuh-blanco) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+}
+
+.btn.cuh-btn-secondary {
+  background: transparent !important;
+  color: var(--cuh-blanco) !important;
+  border-color: var(--cuh-blanco) !important;
+}
+
+.btn.cuh-btn-secondary:hover {
+  background: var(--cuh-blanco) !important;
+  color: var(--cuh-azul) !important;
+  transform: translateY(-2px);
+}
+
+.btn.cuh-btn-sm {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.875rem !important;
+}
+
+/* ==================== CARDS CUH ==================== */
+.card.cuh-card {
+  background: var(--cuh-blanco) !important;
+  border: none !important;
+  border-radius: 1rem !important;
+  box-shadow: var(--shadow-cuh) !important;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.card.cuh-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-cuh-hover) !important;
+}
+
+.card-header.cuh-card-header {
+  background: var(--gradiente-cuh) !important;
+  color: var(--cuh-blanco) !important;
+  padding: 1.5rem !important;
+  border-bottom: none !important;
+  text-align: center;
+}
+
+.card-body.cuh-card-body {
+  padding: 2rem !important;
+  background: var(--cuh-blanco) !important;
+}
+
+/* ==================== FORMULARIOS CUH ==================== */
+.form-control.cuh-form-control {
+  background: var(--cuh-gris) !important;
+  border: 2px solid #e9ecef !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  color: #333 !important;
+}
+
+.form-control.cuh-form-control:focus {
+  background: var(--cuh-blanco) !important;
+  border-color: var(--cuh-azul) !important;
+  box-shadow: 0 0 0 3px rgba(13, 59, 102, 0.1) !important;
+  color: #333 !important;
+}
+
+.form-select.cuh-form-control {
+  background: var(--cuh-gris) !important;
+  border: 2px solid #e9ecef !important;
+  border-radius: 0.5rem !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.form-select.cuh-form-control:focus {
+  background: var(--cuh-blanco) !important;
+  border-color: var(--cuh-azul) !important;
+  box-shadow: 0 0 0 3px rgba(13, 59, 102, 0.1) !important;
+}
+
+.form-label.cuh-form-label {
+  font-weight: 600 !important;
+  color: var(--cuh-azul) !important;
+  margin-bottom: 0.5rem !important;
+  display: block;
+}
+
+.form-check-input:checked {
+  background-color: var(--cuh-azul) !important;
+  border-color: var(--cuh-azul) !important;
+}
+
+/* ==================== TABLAS CUH ==================== */
+.table.cuh-table {
+  background: var(--cuh-blanco) !important;
+  border-radius: 0.5rem !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-cuh) !important;
+  margin-bottom: 0 !important;
+}
+
+.table.cuh-table thead {
+  background: var(--gradiente-cuh) !important;
+  color: var(--cuh-blanco) !important;
+}
+
+.table.cuh-table th {
+  border: none !important;
+  padding: 1rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+}
+
+.table.cuh-table td {
+  padding: 1rem !important;
+  border-color: #f1f5f9 !important;
+  vertical-align: middle !important;
+  color: #333 !important;
+}
+
+.table.cuh-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.table.cuh-table tbody tr:hover {
+  background: #f8fafc !important;
+  transform: translateX(5px);
+}
+
+/* ==================== STATS CARDS CUH ==================== */
+.stats-grid-cuh {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card-cuh {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--cuh-blanco);
+  transition: all 0.3s ease;
+}
+
+.stat-card-cuh:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-number-cuh {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.stat-label-cuh {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ==================== FOOTER CUH ==================== */
+footer.cuh-footer {
+  background: var(--cuh-azul) !important;
+  color: var(--cuh-blanco) !important;
+  padding: 2rem 0 !important;
+  border-top: 3px solid var(--cuh-blanco);
+  margin-top: auto;
+}
+
+/* ==================== BADGES CUH ==================== */
+.badge.cuh-badge {
+  padding: 0.5rem 1rem !important;
+  border-radius: 2rem !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge.cuh-badge-pending {
+  background: #ffc107 !important;
+  color: #000 !important;
+}
+
+.badge.cuh-badge-process {
+  background: #17a2b8 !important;
+  color: white !important;
+}
+
+.badge.cuh-badge-completed {
+  background: #28a745 !important;
+  color: white !important;
+}
+
+.badge.cuh-badge-rejected {
+  background: #dc3545 !important;
+  color: white !important;
+}
+
+/* ==================== UTILIDADES ==================== */
+.text-cuh-azul {
+  color: var(--cuh-azul) !important;
+}
+
+.text-cuh-blanco {
+  color: var(--cuh-blanco) !important;
+}
+
+.bg-cuh-azul {
+  background-color: var(--cuh-azul) !important;
+}
+
+.bg-cuh-blanco {
+  background-color: var(--cuh-blanco) !important;
+}
+
+/* ==================== ANIMACIONES ==================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up-cuh {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.pulse-cuh:hover {
+  animation: pulse 2s infinite;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .hero-title-cuh {
+    font-size: 2rem !important;
+  }
+  
+  .hero-subtitle-cuh {
+    font-size: 1.1rem !important;
+  }
+  
+  .stats-grid-cuh {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .btn.cuh-btn {
+    padding: 0.6rem 1.5rem !important;
+    margin-bottom: 0.5rem;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .card-body.cuh-card-body {
+    padding: 1.5rem !important;
+  }
+  
+  .table.cuh-table {
+    font-size: 0.875rem;
+  }
+  
+  .table.cuh-table th,
+  .table.cuh-table td {
+    padding: 0.75rem 0.5rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-title-cuh {
+    font-size: 1.75rem !important;
+  }
+  
+  .navbar-brand.cuh-brand {
+    font-size: 1.25rem !important;
+  }
+  
+  .stat-number-cuh {
+    font-size: 2rem;
+  }
+}
+
+/* ==================== ESTILOS ESPECÍFICOS PARA COMPONENTES ==================== */
+
+/* Botones de acción en tablas */
+.btn-action {
+  padding: 0.4rem 0.6rem !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.3s ease !important;
+  border: none !important;
+}
+
+.btn-action:hover {
+  transform: scale(1.1);
+}
+
+/* Enlaces */
+a.text-decoration-none {
+  color: var(--cuh-azul) !important;
+  transition: color 0.3s ease;
+}
+
+a.text-decoration-none:hover {
+  color: var(--cuh-azul-oscuro) !important;
+}
+
+/* Alertas personalizadas */
+.alert-cuh {
+  border-radius: 0.5rem;
+  border: none;
+  box-shadow: var(--shadow-cuh);
+}
+
+.alert-cuh-success {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  color: #155724;
+}
+
+.alert-cuh-danger {
+  background: linear-gradient(135deg, #f8d7da 0%, #f1b0b7 100%);
+  color: #721c24;
+}
+
+.alert-cuh-info {
+  background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+  color: #0c5460;
+}
+
+/* Iconos */
+.fas, .fab {
+  color: inherit;
+}
+
+/* Asegurar que el body ocupe toda la altura */
+.min-vh-100 {
+  min-height: 100vh !important;
+}
+
+.d-flex.flex-column {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.mt-auto {
+  margin-top: auto !important;
+}
+
+/* Espaciados adicionales */
+.mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+.mt-5 {
+  margin-top: 3rem !important;
+}
+
+.py-5 {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
+
+/* Opacidades */
+.opacity-75 {
+  opacity: 0.75 !important;
+}
+
+.opacity-90 {
+  opacity: 0.9 !important;
+}
+
+/* Text colors heredados de Bootstrap pero con soporte CUH */
+.text-primary {
+  color: var(--cuh-azul) !important;
+}
+
+.text-muted {
+  color: #6c757d !important;
+}
+
+.text-dark {
+  color: #343a40 !important;
+}
+
+/* Background colors */
+.bg-primary {
+  background-color: var(--cuh-azul) !important;
+}
+
+.bg-white {
+  background-color: var(--cuh-blanco) !important;
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible para accesibilidad */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cuh-azul) !important;
+  outline-offset: 2px !important;
+}
